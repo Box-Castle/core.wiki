@@ -42,7 +42,7 @@ The number of threads in the execution context used for executing the code in th
 The offset to use when the committer starts for the first time with no existing information about its offset in the stream.  Must be either oldest or latest.
 
 ### committer.offsetOutOfRangePolicy
-*OPTIONAL - must be one of "useOldestOffset", "useLatestOffset", or "fail"
+*OPTIONAL - must be one of "useOldestOffset", "useLatestOffset", or "fail"*
 
 *Default: use oldest*
 
