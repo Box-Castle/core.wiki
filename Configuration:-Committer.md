@@ -32,7 +32,7 @@ A map of String->String, this is configuration that can be given to your committ
 
 *Default: 32*
 
-The number of threads in the execution context used for executing the code in the user committer.  Castle will create an execution context which uses a fixed thread pool with the number of given threads.  This context is used by Castle to call the committer code in a Future.  As a consequence of this all user committer instances share this thread pool, tune it carefully to your parallelism needs and load.
+The number of threads in the execution context used for executing the code in the user committer.  Castle will create an execution context which uses a fixed thread pool with the number of given threads.  This context is used by Castle to call the committer code in a Future.  As a consequence of this, all user committer instances share this thread pool.  Tune it carefully to your parallelism needs and load.
 
 ### committer.initialOffset
 *OPTIONAL - must be one of "oldest" or "latest"*
