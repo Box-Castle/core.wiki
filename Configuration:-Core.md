@@ -21,29 +21,29 @@ List of Kafka brokers from the Kafka cluster that Castle will read from.  This s
 
 # Optional
 ### castle.cacheSizeInBytes
-*Default: 1,073,741,824 bytes (1 GiB)*
-
 *OPTIONAL - Bytes, must be an integer*
+
+*Default: 1,073,741,824 bytes (1 GiB)*
 
 This is the amount of memory Castle will use for caching messages it gets from Kafka.  It is an approximate number as some data structure calculations take place with roundoff errors and some imprecision around header information, but its good enough at the 1 GiB+ range.  The local cache only matters if two or more committers are consuming data from the same topic and can take advantage of the local cache after the message is fetched by one of the committers.  If you are using Castle with just one committer, you can set this number to 1 KiB. 
 
 ### castle.bufferSizeInBytes
-*Default: 4,194,176 bytes (4 MiB - 128 bytes)*
-
 *OPTIONAL - Bytes, must be an integer*
+
+*Default: 4,194,176 bytes (4 MiB - 128 bytes)*
 
 This is the maximum number of bytes Castle will retrieve in a single batch fetch from Kafka.  If you are targeting this number to be a multiple of N megabytes, subtract 128 bytes for some efficiency gains in memory block allocation / garbage collection.  **WARNING** this number **MUST** be higher than the number specified in the _message.max.bytes_ setting of Kafka's _server.properties_ or topic specific configuration overrides. This buffer size has an impact on total network throughput and you might need to tweak it for your specific configuraiton.
 
 ### castle.gracefulShutdownTimeout
-*Default: 10 seconds*
-
 *OPTIONAL - Finite duration*
+
+*Default: 10 seconds*
 
 When Castle receives a graceful shutdown request, this is the amount of time it will give to each Committer to perform its graceful shutdown before forcefully shutting it down and exiting.  See: close() in the Committer API.
 
 ### castle.brokerTimeout
-*Default: 60 seconds*
-
 *OPTIONAL - Finite duration*
+
+*Default: 60 seconds*
 
 The amount of time that must pass before Castle considers its connection to a Kafka broker to have timed out.
