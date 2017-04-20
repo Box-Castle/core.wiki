@@ -6,3 +6,4 @@
   * [Committer](../wiki/Configuration:-Committer)
   * [Leader](../wiki/Configuration:-Leader)
 * Architecture
+  * [CastleSupervisor](../wiki/Architecture:-CastleSupervisor)
