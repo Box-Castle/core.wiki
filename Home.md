@@ -31,7 +31,7 @@ The Castle framework takes care of the following:
 
 - support for targeting a specific batch size (helpful if you want to write larger files)
 
-- provide observability: the framework emits metrics about itself as well as fundamental metrics that are pertinent to all committer types 
+- providing observability by emitting metrics about itself as well as fundamental metrics that are pertinent to all committers 
 
 Each Committer can be configured so it consumes a specific set of topics from Kafka, and there can be multiple instances of the same Committer configured in different ways. A simplified diagram of a running Castle process looks like this:
 
