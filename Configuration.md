@@ -1,5 +1,5 @@
-# Core
-## Required
+# Required
+## Core
 ### castle.namespace
 *REQUIRED - Must contain only alphanumeric characters, a dash (-), or underscore (_)*
 
@@ -20,7 +20,23 @@ When keeping track of offsets, each Castle cluster keeps track of only its own o
 
 List of Kafka brokers from the Kafka cluster that Castle will read from.  This should be a set of several brokers to ensure Castle can connect to the Kafka cluster even if some brokers go down
 
-## Optional
+
+
+
+# ZooKeeper
+## Required
+### zookeeper.connect
+*REQUIRED - This is a list of ZK nodes where each entry is an address:port combination*
+
+This is the ZK cluster that Castle will use for [Castle cluster](Term-Definitions#castle-cluster) management.
+
+
+
+
+
+
+# Optional
+## Core
 ### castle.cacheSizeInBytes
 *OPTIONAL - Bytes, must be an integer*
 
@@ -49,14 +65,7 @@ When Castle receives a graceful shutdown request, this is the amount of time it 
 
 The amount of time that must pass before Castle considers its connection to a Kafka broker to have timed out.
 
-# ZooKeeper
-## Required
-### zookeeper.connect
-*REQUIRED - This is a list of ZK nodes where each entry is an address:port combination*
-
-This is the ZK cluster that Castle will use for [Castle cluster](Term-Definitions#castle-cluster) management.
-
-# Optional
+## ZooKeeper
 ### zookeeper.root
 *OPTIONAL - Must contain only alphanumeric characters, a dash (-), or underscore (_)*
 
