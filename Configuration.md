@@ -23,8 +23,7 @@ List of Kafka brokers from the Kafka cluster that Castle will read from.  This s
 
 
 
-# ZooKeeper
-## Required
+## ZooKeeper
 ### zookeeper.connect
 *REQUIRED - This is a list of ZK nodes where each entry is an address:port combination*
 
