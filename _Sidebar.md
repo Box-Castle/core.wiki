@@ -9,6 +9,5 @@
     * [Core](../wiki/Configuration#core-1)
     * [ZooKeeper](../wiki/Configuration#zookeeper-1)
     * [Committer](../wiki/Configuration#committer-1)
-  * [Leader](../wiki/Configuration:-Leader)
 * Architecture
   * [CastleSupervisor](../wiki/Architecture:-CastleSupervisor)
