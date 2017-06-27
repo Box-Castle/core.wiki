@@ -1,12 +1,12 @@
 * [Introduction](../wiki/Home)
 * Quick Start Guide
 * [Configuration](../wiki/Configuration)
-  * [Core](../wiki/Configuration#core)
-    * [Required](../wiki/Configuration#required)
-    * [Optional](../wiki/Configuration#optional)
-  * [ZooKeeper](../wiki/Configuration#zookeeper)
-    * [Required](../wiki/Configuration#required-1)
-    * [Optional](../wiki/Configuration#optional-1)
+  * [Required](../wiki/Configuration#required)
+    * [Core](../wiki/Configuration#core)
+    * [ZooKeeper](../wiki/Configuration#zookeeper)
+  * [Optional](../wiki/Configuration#optional)
+    * [Core](../wiki/Configuration#core-1)
+    * [ZooKeeper](../wiki/Configuration#zookeeper-1)
   * [Committer](../wiki/Configuration:-Committer)
   * [Leader](../wiki/Configuration:-Leader)
 * Architecture
