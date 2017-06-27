@@ -20,6 +20,13 @@ A regular expression that Castle will evaluate against all topics available in K
 A set of Kafka topic names that the committer will subscribe to.  This configuration is required if the topic regex is not specified, otherwise it can be omitted.  If both topic regex and topic set are specified, the topic regex is used.
 
 # Optional
+### committer.heartbeatCadence
+*OPTIONAL - Optional Duration
+
+*Default: None (disabled)*
+
+Castle will call the the heartbeat() method of your Committer, along with any last known metadata, if the amount of time specified in heartbeatCadence passes **AND** no data is retrieved from Kafka.  This means that if the time between fetching consecutive batches is less than heartbeatCadence, the heartbeat() would never get called.  For example, if this is set to 5 minutes, but Castle fetches a batch from Kafka every 30 seconds, then heartbeat() is never called.  However, if this is set to 5 minutes, but Castle retrieves batches from Kafka every 31 minutes due to low volume, then the heartbeat() method would get called 6 times between fetches.
+
 ### committer.customConfig
 *OPTIONAL - String->String map*
 
