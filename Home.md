@@ -34,7 +34,7 @@ The Castle framework takes care of the following:
 - provide observability: the framework emits metrics about itself as well as fundamental metrics that are pertinent to all committer types 
 
 # Castle overview
-Castle hosts user provided Committers (think of them as plugins) that the framework executes by feeding Kafka batches into them.  Each Committer can be configured so it consumes a specific set of topics from Kafka, and there can be multiple instances of the same Committer configured in different ways. A simplified diagram of a running Castle process looks like this:
+The Castle framework executes user provided Committers (think of them as plugins) by feeding Kafka batches to them.  Each Committer can be configured so it consumes a specific set of topics from Kafka, and there can be multiple instances of the same Committer configured in different ways. A simplified diagram of a running Castle process looks like this:
 
 [[https://github.com/Box-Castle/core/blob/master/img/castle_simplified.png]]
 
