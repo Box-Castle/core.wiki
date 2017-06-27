@@ -1,5 +1,4 @@
-# Core
-## Required
+# Core - Required
 ### castle.namespace
 *REQUIRED - Must contain only alphanumeric characters, a dash (-), or underscore (_)*
 
@@ -20,7 +19,7 @@ When keeping track of offsets, each Castle cluster keeps track of only its own o
 
 List of Kafka brokers from the Kafka cluster that Castle will read from.  This should be a set of several brokers to ensure Castle can connect to the Kafka cluster even if some brokers go down
 
-## Optional
+## Core - Optional
 ### castle.cacheSizeInBytes
 *OPTIONAL - Bytes, must be an integer*
 
