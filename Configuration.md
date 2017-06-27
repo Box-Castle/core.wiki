@@ -1,4 +1,4 @@
-# Core - Required
+## Core - Required
 ### castle.namespace
 *REQUIRED - Must contain only alphanumeric characters, a dash (-), or underscore (_)*
 
