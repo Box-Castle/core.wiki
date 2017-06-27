@@ -1,6 +1,6 @@
 * [Introduction](../wiki/Home)
 * Quick Start Guide
-* Configuration
+* [Configuration](../wiki/Configuration)
   * [Core](../wiki/Configuration:-Core)
   * [ZooKeeper](../wiki/Configuration:-ZooKeeper)
   * [Committer](../wiki/Configuration:-Committer)
