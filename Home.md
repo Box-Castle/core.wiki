@@ -33,6 +33,8 @@ The Castle framework takes care of the following:
 
 - providing observability by emitting metrics about itself as well as fundamental metrics that are pertinent to all committers 
 
+- allowing you to tune parallelism of your committer instances as a function of the number of partitions that a Kafka topic has.  For example, if a Kafka topic has N partitions, you can chose to run 4N instances of your committer if it is compute heavy and needs to be distributed across more Castle nodes but the stream itself is not heavy enough to justify that many partitions within Kafka, or you have other Committers that are tuned to N partitions
+
 Each Committer can be configured so it consumes a specific set of topics from Kafka, and there can be multiple instances of the same Committer configured in different ways. A simplified diagram of a running Castle process looks like this:
 
 [[https://github.com/Box-Castle/core/blob/master/img/castle_simplified.png]]
