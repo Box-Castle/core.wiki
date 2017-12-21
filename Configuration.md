@@ -180,3 +180,53 @@ This is a Map of String to Int that allows a committer to specify a parallelism 
 *Default: skip*
 
 This setting defines what to do in the event that Castle encounters a corrupt message.  It must be on of: skip, retry, fail.
+
+### committer.targetBatchSizePercent
+*OPTIONAL - Double, must be in the range 0 to 1*
+
+*Default: 0*
+
+This setting specifies the target batch size % to fetch for this committer. When the value of this setting is non-zero, Castle will try to fill specified % of the batch by delaying the fetch if needed. The delay is computed based on sampled size of previous batches fetched. By default this feature is turned off (default batch size 0). In that case the committer will fetch as fast as possible with no delays.
+
+### committer.samplingInterval
+*OPTIONAL - Duration*
+
+*Default: 60 seconds*
+
+This setting is used only when targetBatchSizePercent is non-zero. The setting specifies the interval at which the batch sizes are sampled to compute the delay required to fill specified % of batchSize.
+
+### committer.samplingSlots
+*OPTIONAL - Int, must be > 1*
+
+*Default: 20*
+
+This setting is used only when targetBatchSizePercent is non-zero. It specifies the number of samples to use in order to compute the delay required to fill specified % of batchSize.
+
+### committer.maxWaitTime
+*OPTIONAL - Duration*
+
+*Default: 5 minutes*
+
+This setting is used only when targetBatchSizePercent is non-zero. It specifies the max delay before waiting to fetch the next batch.
+
+### committer.discountFactor
+*OPTIONAL - Double, must be between 0 and 1*
+
+*Default: 0.8*
+
+This setting is used only when targetBatchSizePercent is non-zero. The discount factor is used to reduce the computed delay based on number of full batches sampled. This ensures reduced delay before the next fetch when we start seeing an increase in the rate of data inflow.
+
+### committer.fullBufferThresholdCount
+*OPTIONAL - Int*
+
+*Default: 3*
+
+This setting is used only when targetBatchSizePercent is non-zero. It specifies the number of consecutive full buffers sampled after which we reduce the delay to 0 and go as fast as possible. This is crucial because sometimes if the samplingSlots is large, we may compute a delay based on historic samples which are too old. But actually the rate of data flow may have increased recently and we have started seeing consecutive full buffers. This is an indication that we should try to go as fast as possible to avoid lagging behind and also flush all the collected samples as they are no longer representative of the actual data flow rate.
+
+### committer.emptyBufferThresholdCount
+*OPTIONAL - Int*
+
+*Default: 3*
+
+This setting is used only when targetBatchSizePercent is non-zero. It specifies the number of consecutive empty buffers sampled after which we flush all collected batch size samples and start from scratch. This is necessary because if we have observed too many empty batches, it may lead to computing an unreasonably large delay.
+
